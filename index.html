@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Валентинка</title>
+<style>
+body{
+    margin:0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px 20px;
+    max-width:420px;
+    width:90%;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+    font-size:24px;
+    margin-bottom:25px;
+}
+
+.buttons{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    border-radius:999px;
+    padding:14px 24px;
+    font-size:18px;
+    cursor:pointer;
+    transition:transform .2s, font-size .2s, padding .2s;
+}
+
+#yesBtn{
+    background:#ff4f7b;
+    color:white;
+}
+
+#noBtn{
+    background:#eeeeee;
+    color:#333;
+}
+
+.success{
+    display:none;
+    font-size:32px;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    <h1>Лиза, ты будешь моей валентинкой? 💌</h1>
+    <div class="buttons">
+        <button id="yesBtn">Да</button>
+        <button id="noBtn">Нет</button>
+    </div>
+</div>
+
+<div class="card success" id="successCard">
+    Урааа, спасибо! 💖
+</div>
+
+<script>
+const noPhrases = [
+    "Уверена?",
+    "Точно?",
+    "Подумай лучше 🙂",
+    "Может всё-таки да?",
+    "Последний шанс 😅",
+    "Не спеши!",
+    "А если серьёзно?",
+    "Ты уверена в ответе?"
+];
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn  = document.getElementById("noBtn");
+
+let yesSize = 18;
+let noSize  = 18;
+
+noBtn.addEventListener("click", () => {
+
+    yesSize += 4;
+    noSize  -= 2;
+
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (14 + yesSize/6) + "px " + (24 + yesSize/6) + "px";
+
+    if(noSize > 8){
+        noBtn.style.fontSize = noSize + "px";
+        noBtn.style.padding = Math.max(6, noSize/2) + "px " + Math.max(10, noSize) + "px";
+    }
+
+    const text = noPhrases[Math.floor(Math.random() * noPhrases.length)];
+    noBtn.textContent = text;
+});
+
+yesBtn.addEventListener("click", () => {
+    document.getElementById("mainCard").style.display = "none";
+    document.getElementById("successCard").style.display = "block";
+});
+</script>
+
+</body>
+</html>
